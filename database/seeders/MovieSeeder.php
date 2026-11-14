@@ -26,5 +26,19 @@ class MovieSeeder extends Seeder
         Movie::create(['title' => 'Interstellar', 'genre_id' => $drama->id, 'rating' => 9.3, 'year' => 2014, 'is_available' => true]);
         Movie::create(['title' => 'Avengers: Endgame', 'genre_id' => $action->id, 'rating' => 9.0, 'year' => 2019, 'is_available' => true]);
         Movie::create(['title' => 'Black Clover', 'genre_id' => $action->id, 'rating' => 8.5, 'year' => 2026, 'is_available' => true]);
+
+        // 12 more movies (total: 20)
+        Movie::create(['title' => 'The Dark Knight', 'genre_id' => $action->id, 'rating' => 9.0, 'year' => 2008, 'is_available' => true]);
+        Movie::create(['title' => 'Mad Max: Fury Road', 'genre_id' => $action->id, 'rating' => 8.1, 'year' => 2015, 'is_available' => true]);
+        Movie::create(['title' => 'John Wick', 'genre_id' => $action->id, 'rating' => 7.4, 'year' => 2014, 'is_available' => false]);
+        Movie::create(['title' => 'Inception', 'genre_id' => $action->id, 'rating' => 8.8, 'year' => 2010, 'is_available' => true]);
+        Movie::create(['title' => 'Superbad', 'genre_id' => $comedy->id, 'rating' => 7.6, 'year' => 2007, 'is_available' => true]);
+        Movie::create(['title' => 'The Hangover', 'genre_id' => $comedy->id, 'rating' => 7.7, 'year' => 2009, 'is_available' => true]);
+        Movie::create(['title' => 'Home Alone', 'genre_id' => $comedy->id, 'rating' => 7.7, 'year' => 1990, 'is_available' => false]);
+        Movie::create(['title' => 'Forrest Gump', 'genre_id' => $drama->id, 'rating' => 8.8, 'year' => 1994, 'is_available' => true]);
+        Movie::create(['title' => 'The Shawshank Redemption', 'genre_id' => $drama->id, 'rating' => 9.3, 'year' => 1994, 'is_available' => true]);
+        Movie::create(['title' => 'Parasite', 'genre_id' => $drama->id, 'rating' => 8.5, 'year' => 2019, 'is_available' => true]);
+        Movie::create(['title' => 'Joker', 'genre_id' => $drama->id, 'rating' => 8.4, 'year' => 2019, 'is_available' => true]);
+        Movie::create(['title' => 'The Pursuit of Happyness', 'genre_id' => $drama->id, 'rating' => 8.0, 'year' => 2006, 'is_available' => true]);
     }
 }

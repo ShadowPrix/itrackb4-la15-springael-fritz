@@ -11,23 +11,32 @@ class MovieController extends Controller
 {
     public function index(Request $request)
     {
+        $search = $request->query('search');
         $genreId = $request->query('genre_id');
-        $year = $request->query('year');
+        $available = $request->query('is_available');
+
+        $sort = $request->query('sort', 'title');
+        if (!in_array($sort, ['title', 'rating', 'year'])) {
+            $sort = 'title';
+        }
 
         $genres = Genre::all();
 
         $query = Movie::with('genre');
 
+        if ($search) {
+            $query = $query->where('title', 'like', "%{$search}%");
+        }
         if ($genreId) {
             $query = $query->where('genre_id', $genreId);
         }
-        if ($year) {
-            $query = $query->where('year', $year);
+        if ($available !== null && $available !== '') {
+            $query = $query->where('is_available', $available);
         }
 
-        $movies = $query->get();
+        $movies = $query->orderBy($sort)->paginate(5)->withQueryString();
 
-        return view('movies.index', compact('movies', 'genres', 'genreId', 'year'));
+        return view('movies.index', compact('movies', 'genres', 'sort'));
     }
 
     public function create()

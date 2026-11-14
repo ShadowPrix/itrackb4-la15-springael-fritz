@@ -3,14 +3,9 @@
 use App\Http\Controllers\MovieController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\HomeController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-Route::get('/whoami', function () {
-    return 'Fritz C. Springael | Block 4C | ITRACKB4 Laravel 12';
-});
-
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/product', [ProductsController::class, 'index']);
 

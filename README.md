@@ -1,19 +1,34 @@
-# ITRACKB4 LA12 - Movies
+# ITRACKB4 LA13 - Movies
 
 Prepared by: Fritz C. Springael
 
 ## Q1:
-The top of your error page named a file inside vendor. Say why that was not where your mistake was, and where the page showed you it actually was.
+Your HomeController is not a resource controller. Name two things an index() on a resource controller does that yours does not have to.
 
-[Answer - The page named `vendor\laravel\framework\...\ForwardsCalls.php:67` because that is where PHP stopped. Laravel's own code is the part that noticed `Movie::withh()` does not exist, so it threw the error there. My mistake was in `app\Http\Controllers\MovieController.php` on line 18, where I typed `Movie::withh('genre')`. The Exception trace had already opened that frame and marked the line in red.]
+[Answer - A resource controller's index() loads a list of rows from the database
+through its model (for me, Movie::with('genre')), and it reads values from
+the address bar, such as search, genre_id, is_available, sort and page, to
+filter, sort and paginate that list. My HomeController needs neither. It
+only returns the home view with two counts, so it has no list to build and
+no query string to read.]
 
 
 ## Q2:
-You wrote one Log::info line with a context array. Name something it will tell you next month that the error page could not.
+Your pagination links lost the search term until you added one method. Say what those links contained before, and what the controller therefore received.
 
-[Answer - My line `Log::info('Movie saved', ['id' => $movie->id, 'genre_id' => $movie->genre_id])` records which movie was saved, which genre it belonged to, and when. The error page only appears for a failed request and disappears once the browser is closed. It says nothing about the requests that worked, such as movie 1 and movie 2 being updated at 08:33 and 08:34.]
+[Answer - Before I added withQueryString(), my page links contained only the page
+number (the address was just /movies?page=2). The controller therefore
+received no search value, ran the query unfiltered, and showed all 21
+movies with an empty search box. withQueryString() adds every value already
+in the address to each page link, so page 2 keeps search, genre, availability
+and sort.]
 
 ## Q3:
-Your guard answers with 403 instead of redirecting back with a message. Say when each of the two is the better answer.
+A misspelled sort value does not break your page. Explain why that is worse than an error, and what your allowed list does about it.
 
-[Answer - My guard in `destroy()` stops the last movie in a genre from being deleted, like Grown Ups, the last Comedy. A 403 is better when the request should never have been made, for example someone sending the DELETE straight to the address with no Delete button involved. Redirecting back with a message is better when a person did something reasonable through the page, like clicking Delete on the last Comedy, and needs to be told why it didn't work so they can carry on.]
+[Answer - A bad value like ?sort=titel does not cause an error on SQLite. The page
+loads normally but the list comes back in no particular order, so nobody
+notices that the sort failed. That silent failure is worse than an error,
+and on another database the same URL could break the page. My allowed list
+(title, rating, year) checks the value first, and anything else falls back
+to title.]

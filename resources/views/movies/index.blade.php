@@ -6,42 +6,39 @@
     <div class="card">
         <div class="card-body">
             <a href="{{ route('movies.create') }}" class="btn btn-success mb-3">Add New Movie</a>
-            <p>
-                <strong>Genre:</strong>
-                <a href="{{ route('movies.index', ['genre_id' => null, 'year' => $year]) }}"
-                    class="btn btn-sm btn-outline-primary {{ ! $genreId ? 'active' : '' }}">All</a>
-                @foreach ($genres as $genre)
-                    <a href="{{ route('movies.index', ['genre_id' => $genre->id, 'year' => $year]) }}"
-                        class="btn btn-sm btn-outline-primary {{ $genreId == $genre->id ? 'active' : '' }}">{{ $genre->name }}</a>
-                @endforeach
-            </p>
 
-            <p>
-                <strong>Year:</strong>
-                <a href="{{ route('movies.index', ['genre_id' => $genreId, 'year' => null]) }}"
-                    class="btn btn-sm btn-outline-secondary {{ ! $year ? 'active' : '' }}">All</a>
-                <a href="{{ route('movies.index', ['genre_id' => $genreId, 'year' => '2001']) }}"
-                    class="btn btn-sm btn-outline-secondary {{ $year === '2001' ? 'active' : '' }}">2001</a>
-                <a href="{{ route('movies.index', ['genre_id' => $genreId, 'year' => '2002']) }}"
-                    class="btn btn-sm btn-outline-secondary {{ $year === '2002' ? 'active' : '' }}">2002</a>
-                <a href="{{ route('movies.index', ['genre_id' => $genreId, 'year' => '2010']) }}"
-                    class="btn btn-sm btn-outline-secondary {{ $year === '2010' ? 'active' : '' }}">2010</a>
-                <a href="{{ route('movies.index', ['genre_id' => $genreId, 'year' => '2014']) }}"
-                    class="btn btn-sm btn-outline-secondary {{ $year === '2014' ? 'active' : '' }}">2014</a>
-                <a href="{{ route('movies.index', ['genre_id' => $genreId, 'year' => '2019']) }}"
-                    class="btn btn-sm btn-outline-secondary {{ $year === '2019' ? 'active' : '' }}">2019</a>
-                <a href="{{ route('movies.index', ['genre_id' => $genreId, 'year' => '2026']) }}"
-                    class="btn btn-sm btn-outline-secondary {{ $year === '2026' ? 'active' : '' }}">2026</a>
-            </p>
-
-            <a href="{{ route('movies.index') }}" class="btn btn-sm btn-dark">Clear all filters</a>
-
-            <p class="mt-2">
-                <strong>Active filters:</strong>
-                @if ($genreId)<span class="badge bg-info">Genre: {{ $genres->firstWhere('id', $genreId)?->name }}</span>@endif
-                @if ($year)<span class="badge bg-info">Year: {{ $year }}</span>@endif
-                @if (! $genreId && ! $year)<span class="badge bg-secondary">None</span>@endif
-            </p>
+            <form method="GET" action="{{ route('movies.index') }}" class="row g-2 mb-3">
+                <div class="col-md-3">
+                    <input type="text" name="search" class="form-control"
+                           placeholder="Search title" value="{{ request('search') }}">
+                </div>
+                <div class="col-md-2">
+                    <select name="genre_id" class="form-select">
+                        <option value="">All genres</option>
+                        @foreach ($genres as $genre)
+                            <option value="{{ $genre->id }}" @selected(request('genre_id') == $genre->id)>{{ $genre->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="is_available" class="form-select">
+                        <option value="">Any</option>
+                        <option value="1" @selected(request('is_available') === '1')>Available</option>
+                        <option value="0" @selected(request('is_available') === '0')>Not available</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="sort" class="form-select">
+                        <option value="title" @selected($sort === 'title')>Sort: Title</option>
+                        <option value="rating" @selected($sort === 'rating')>Sort: Rating</option>
+                        <option value="year" @selected($sort === 'year')>Sort: Year</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-primary">Apply</button>
+                    <a href="{{ route('movies.index') }}" class="btn btn-outline-secondary">Clear</a>
+                </div>
+            </form>
 
             <table class="table table-bordered table-striped" border="1" cellpadding="5" cellspacing="8">
                 <tr>
@@ -55,7 +52,7 @@
 
                 @foreach ($movies as $movie)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $movies->firstItem() + $loop->index }}</td>
                         <td><a href="{{ route('movies.show', $movie['id']) }}">{{ $movie['title'] }}</a></td>
                         <td>{{ $movie->genre->name }}</td>
                         <td>{{ $movie['rating'] }}</td>
@@ -75,6 +72,8 @@
                     </tr>
                 @endforeach
             </table>
+
+            {{ $movies->links() }}
         </div>
     </div>
 @endsection
