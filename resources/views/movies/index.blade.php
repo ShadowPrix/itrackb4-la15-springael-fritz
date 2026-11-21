@@ -5,18 +5,21 @@
 @section('content')
     <div class="card">
         <div class="card-body">
-            <a href="{{ route('movies.create') }}" class="btn btn-success mb-3">Add New Movie</a>
+            @auth
+                <a href="{{ route('movies.create') }}" class="btn btn-success mb-3">Add New Movie</a>
+            @endauth
 
             <form method="GET" action="{{ route('movies.index') }}" class="row g-2 mb-3">
                 <div class="col-md-3">
-                    <input type="text" name="search" class="form-control"
-                           placeholder="Search title" value="{{ request('search') }}">
+                    <input type="text" name="search" class="form-control" placeholder="Search title"
+                        value="{{ request('search') }}">
                 </div>
                 <div class="col-md-2">
                     <select name="genre_id" class="form-select">
                         <option value="">All genres</option>
                         @foreach ($genres as $genre)
-                            <option value="{{ $genre->id }}" @selected(request('genre_id') == $genre->id)>{{ $genre->name }}</option>
+                            <option value="{{ $genre->id }}" @selected(request('genre_id') == $genre->id)>{{ $genre->name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -47,7 +50,9 @@
                     <th>Genre</th>
                     <th>Rating</th>
                     <th>Year</th>
-                    <th>Actions</th>
+                    @auth
+                        <th>Actions</th>
+                    @endauth
                 </tr>
 
                 @foreach ($movies as $movie)
@@ -57,18 +62,22 @@
                         <td>{{ $movie->genre->name }}</td>
                         <td>{{ $movie['rating'] }}</td>
                         <td>{{ $movie['year'] }}</td>
-                        <td>
-                            <div class="d-flex gap-2">
-                                <a href="{{ route('movies.edit', $movie) }}" class="btn btn-sm btn-warning">Edit</a>
 
-                                <form action="{{ route('movies.destroy', $movie) }}" method="POST"
-                                      onsubmit="return confirm('Delete this record?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm text-white" style="background-color:#dc3545;">Delete</button>
-                                </form>
-                            </div>
-                        </td>
+                        @auth
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('movies.edit', $movie) }}" class="btn btn-sm btn-warning">Edit</a>
+
+                                    <form action="{{ route('movies.destroy', $movie) }}" method="POST"
+                                        onsubmit="return confirm('Delete this record?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm text-white"
+                                            style="background-color:#dc3545;">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        @endauth
                     </tr>
                 @endforeach
             </table>
