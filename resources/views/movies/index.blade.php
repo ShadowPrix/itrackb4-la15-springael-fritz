@@ -5,9 +5,13 @@
 @section('content')
     <div class="card">
         <div class="card-body">
-            @auth
+            @can('create', App\Models\Movie::class)
                 <a href="{{ route('movies.create') }}" class="btn btn-success mb-3">Add New Movie</a>
-            @endauth
+            @endcan
+
+            @cannot('create', App\Models\Movie::class)
+                <p class="text-muted small">You are viewing this list in read-only mode.</p>
+            @endcannot
 
             <form method="GET" action="{{ route('movies.index') }}" class="row g-2 mb-3">
                 <div class="col-md-3">
@@ -50,9 +54,9 @@
                     <th>Genre</th>
                     <th>Rating</th>
                     <th>Year</th>
-                    @auth
+                    @canany(['update', 'delete'], $movies->first())
                         <th>Actions</th>
-                    @endauth
+                    @endcanany
                 </tr>
 
                 @foreach ($movies as $movie)
@@ -63,21 +67,25 @@
                         <td>{{ $movie['rating'] }}</td>
                         <td>{{ $movie['year'] }}</td>
 
-                        @auth
+                        @canany(['update', 'delete'], $movie)
                             <td>
                                 <div class="d-flex gap-2">
-                                    <a href="{{ route('movies.edit', $movie) }}" class="btn btn-sm btn-warning">Edit</a>
+                                    @can('update', $movie)
+                                        <a href="{{ route('movies.edit', $movie) }}" class="btn btn-sm btn-warning">Edit</a>
+                                    @endcan
 
-                                    <form action="{{ route('movies.destroy', $movie) }}" method="POST"
-                                        onsubmit="return confirm('Delete this record?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm text-white"
-                                            style="background-color:#dc3545;">Delete</button>
-                                    </form>
+                                    @can('delete', $movie)
+                                        <form action="{{ route('movies.destroy', $movie) }}" method="POST"
+                                            onsubmit="return confirm('Delete this record?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm text-white"
+                                                style="background-color:#dc3545;">Delete</button>
+                                        </form>
+                                    @endcan
                                 </div>
                             </td>
-                        @endauth
+                        @endcanany
                     </tr>
                 @endforeach
             </table>
